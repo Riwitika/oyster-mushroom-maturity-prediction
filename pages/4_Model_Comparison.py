@@ -143,14 +143,14 @@ def main():
                         badge_color = "#16a34a" if is_mat else "#0284c7"
                         st.markdown(
                             f"""
-                            <div style="background-color: {card_bg}; border: 1.5px solid {card_border}; border-radius: 8px; padding: 14px; margin-bottom: 12px;">
-                                <h4 style="margin: 0; color: #1e293b;">{name}</h4>
+                            <div style="background-color: {card_bg}; border: 1.5px solid {card_border}; border-radius: 8px; padding: 14px; margin-bottom: 12px; color: #0f172a;">
+                                <h4 style="margin: 0; color: #0f172a;">{name}</h4>
                                 <p style="font-size: 1.4rem; font-weight: 700; color: {badge_color}; margin: 6px 0;">
                                     {res['predicted_class'].upper()}
                                 </p>
-                                <p style="margin: 2px 0;"><b>Confidence:</b> {res['confidence']*100:.1f}%</p>
-                                <p style="margin: 2px 0;"><b>Mature Prob:</b> {res['mature_probability']*100:.1f}%</p>
-                                <p style="margin: 2px 0;"><b>Immature Prob:</b> {res['immature_probability']*100:.1f}%</p>
+                                <p style="margin: 2px 0; color: #334155;"><b>Confidence:</b> {res['confidence']*100:.1f}%</p>
+                                <p style="margin: 2px 0; color: #334155;"><b>Mature Prob:</b> {res['mature_probability']*100:.1f}%</p>
+                                <p style="margin: 2px 0; color: #334155;"><b>Immature Prob:</b> {res['immature_probability']*100:.1f}%</p>
                             </div>
                             """,
                             unsafe_allow_html=True,
