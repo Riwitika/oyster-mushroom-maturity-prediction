@@ -1,0 +1,19 @@
+# Core ML & Deep Learning
+tensorflow>=2.18.0
+scikit-learn>=1.6.0
+joblib>=1.4.0
+numpy>=1.26.0
+pandas>=2.2.0
+
+# Computer Vision & Image Processing
+pillow>=10.0.0
+opencv-python-headless>=4.9.0
+
+# Visualization & Frontend
+streamlit>=1.40.0
+plotly>=5.24.0
+
+# Configuration & Utilities
+pyyaml>=6.0
+pytest>=8.0.0
+requests>=2.31.0

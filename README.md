@@ -86,6 +86,13 @@ flowchart TD
 ## 3. Repository Structure
 
 ```
+├── app.py                                # Streamlit Web Dashboard entrypoint
+├── pages/                                # Multi-page interactive prediction modules
+│   ├── 1_Image_Prediction.py             # 📷 Standalone visual crop maturity inference
+│   ├── 2_Environment_Prediction.py       # 🌡️ 11-feature microclimate sensor telemetry inference
+│   ├── 3_Multimodal_Prediction.py        # 🔬 Synchronized visual + environmental fusion
+│   └── 4_Model_Comparison.py             # ⚖️ Head-to-head 3-model comparative evaluation
+├── assets/                               # Web application icons and benchmark sample crops
 ├── configs/
 │   ├── image_model.yaml / .json          # Image-only hyperparameters & paths
 │   ├── environment_model.yaml / .json    # Environment-only hyperparameters & features
@@ -105,25 +112,45 @@ flowchart TD
 │   ├── multimodal_training_history.json  # Serialized multimodal training history & metrics
 │   └── figures/                          # Publication-ready diagnostic plots
 │       └── multimodal/                   # ROC/PR curves, confusion matrices, 3-model bar chart
+├── requirements.txt                      # Application and project dependencies
 ├── src/
+│   ├── app/                              # Web application components, utilities & cached loader
 │   ├── data/                             # Data pipeline, alignment, and splitting modules
 │   ├── models/                           # Model definitions (image, env, multimodal)
 │   ├── training/                         # Two-stage training pipelines
 │   └── inference/                        # Production predictors & API wrappers
-└── tests/                                # 50 comprehensive unit and integration tests
+└── tests/                                # 62 comprehensive unit and integration tests
 ```
 
 ---
 
-## 4. Quickstart & Usage
+## 4. Quickstart & Web Application
 
-### 1. Run Unit Tests
+### 1. Launch the Streamlit Web Dashboard
 
 ```bash
+# Install dependencies
+pip install -r requirements.txt
+
+# Launch interactive web application
+streamlit run app.py
+```
+
+The application opens locally at `http://localhost:8501` featuring:
+- **System Overview**: Interactive benchmark metrics and late-fusion architecture diagrams.
+- **📷 Image-Only**: Upload or select benchmark crop samples with morphological diagnosis.
+- **🌡️ Environment-Only**: 11-sensor input form with empirical condition presets and theoretical ceiling callouts.
+- **🔬 Multimodal Fusion**: Synchronous visual + telemetry prediction with dual-modality probability gauges.
+- **⚖️ Model Comparison**: Head-to-head side-by-side comparison across all 3 models with Plotly charts and divergence explanations.
+
+### 2. Run Automated Test Suite
+
+```bash
+# Execute all 62 unit and integration tests across data, models, and web application
 pytest tests/ -v
 ```
 
-### 2. Run Multimodal Model Training
+### 3. Run Multimodal Model Training
 
 ```bash
 # Execute two-stage multimodal training and quarantined test evaluation
