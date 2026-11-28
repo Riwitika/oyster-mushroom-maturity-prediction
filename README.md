@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🍄 Oyster Mushroom Maturity Prediction
+# Oyster Mushroom Maturity Prediction
 
 **Multimodal Deep Learning for Crop Maturity Forecasting via Visual & Microclimate Fusion**
 
@@ -18,7 +18,7 @@ A rigorous research and machine learning framework that predicts oyster mushroom
 
 <br />
 
-## 🌟 Overview
+## Overview
 
 Harvesting oyster mushrooms (*Pleurotus ostreatus*) at peak maturity is critical: harvesting too early sacrifices yield, while harvesting late causes spore shedding, cap curling, and rapid post-harvest degradation. 
 
@@ -29,23 +29,23 @@ Traditional image-only classifiers struggle under variable canopy lighting, occl
 
 ---
 
-## 🏗️ Multimodal Fusion Architecture
+## Multimodal Fusion Architecture
 
 ```mermaid
 flowchart TD
-    subgraph InputStreams["📥 Multimodal Ingestion"]
+    subgraph InputStreams["Multimodal Ingestion"]
         Img[Canopy RGB Image<br/>224 x 224 x 3]
         Sensors[Time-Series Telemetry<br/>Temp, Humidity, CO2, Moisture]
     end
 
-    subgraph FeatureEncoders["🧠 Feature Encoders"]
+    subgraph FeatureEncoders["Feature Encoders"]
         Img --> ResNet[Vision Backbone<br/>Pretrained CNN / ViT]
         Sensors --> Temporal[Temporal Encoder<br/>1D-CNN / Bi-LSTM / GRU]
         ResNet --> Vf[Visual Embedding Vector]
         Temporal --> Sf[Sensor Embedding Vector]
     end
 
-    subgraph FusionHead["🔀 Multimodal Fusion & Classification"]
+    subgraph FusionHead["Multimodal Fusion & Classification"]
         Vf & Sf --> Concat[Cross-Modal Attention / Late Fusion]
         Concat --> Dense[Dense Classification MLP]
         Dense --> Output[Predicted Maturity Stage & Harvest Window]
@@ -58,7 +58,7 @@ flowchart TD
 
 ---
 
-## 🔬 Rigorous Validation & Methodology
+## Rigorous Validation & Methodology
 
 - **Leakage-Safe Protocol:** Strict **Leave-One-Cycle-Out (LOCO)** cross-validation. Flushes/cycles are completely separated into distinct folds to prevent temporal autocorrelation leakage.
 - **Strictly Causal Matching:** Sensor telemetry is matched to image timestamps only looking backwards within a fixed causal integration window ($t - \Delta t \le t_{sensor} \le t$).
@@ -66,7 +66,7 @@ flowchart TD
 
 ---
 
-## 📂 Research Documentation Suite
+## Research Documentation Suite
 
 | Document | Focus Area | Key Contributions |
 |:---|:---|:---|
@@ -78,7 +78,7 @@ flowchart TD
 
 ---
 
-## 💻 Tech Stack
+## Tech Stack
 
 - **Deep Learning:** PyTorch, Torchvision, Scikit-Learn.
 - **Data Engineering:** NumPy, Pandas, SciPy, Pillow, OpenCV.
@@ -86,7 +86,7 @@ flowchart TD
 
 ---
 
-## 🚀 Quickstart
+## Quickstart
 
 ### 1. Environment Setup
 
