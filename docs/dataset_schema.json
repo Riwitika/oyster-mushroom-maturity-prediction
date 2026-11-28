@@ -1,0 +1,647 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Oyster Mushroom Maturity Prediction - Dataset Schema Specification",
+  "version": "1.0.0",
+  "description": "Complete schema specification for raw images, visual annotations, cropped regions of interest, and environmental sensor telemetry.",
+  "dataset_components": {
+    "raw_images": {
+      "directory": "Annotated Oyster Mushroom Images/Raw Images",
+      "format": "JPEG (.jpg)",
+      "file_count": 555,
+      "dimensions": {
+        "width": 1920,
+        "height": 1080,
+        "channels": 3,
+        "color_space": "RGB",
+        "bit_depth": 24
+      },
+      "naming_convention": {
+        "pattern": "^(?P<timestamp_ms>\\d{13})\\.jpg$",
+        "description": "13-digit Unix epoch timestamp in milliseconds (UTC)",
+        "example": "1673327431124.jpg"
+      },
+      "timestamp_extraction": {
+        "source": "filename stem",
+        "type": "integer (int64)",
+        "timezone_native": "UTC",
+        "timezone_local": "Europe/Istanbul (TRT, UTC+03:00)",
+        "conversion_formula": "datetime.fromtimestamp(int(stem)/1000.0, tz=timezone.utc).astimezone(timezone(timedelta(hours=3)))"
+      }
+    },
+    "cropped_maturity_images": {
+      "directories": {
+        "Mature": "Annotated Oyster Mushroom Images/Maturity Labelled Images and Annotation Files/Mature",
+        "Immature": "Annotated Oyster Mushroom Images/Maturity Labelled Images and Annotation Files/Immature"
+      },
+      "file_counts": {
+        "Mature": 3158,
+        "Immature": 5124,
+        "total": 8282
+      },
+      "format": "JPEG (.jpg)",
+      "naming_convention": {
+        "pattern": "^(?P<parent_timestamp>\\d{13})_(?P<crop_id>\\d+)\\.jpg$",
+        "example": "1681628401250_6.jpg",
+        "parent_linkage": "parent_timestamp exactly matches Raw Images filename stem"
+      },
+      "labels": {
+        "0": "Mature",
+        "1": "Immature"
+      }
+    },
+    "annotations": {
+      "coco_json": {
+        "directory": "Annotated Oyster Mushroom Images/Maturity Labelled Images and Annotation Files/COCO Format",
+        "file_count": 555,
+        "file_naming": "<timestamp_ms>.json",
+        "structure_type": "Array of Image Records",
+        "schema": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "image": {
+                "type": "string",
+                "example": "1681610518860.jpg"
+              },
+              "annotations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "enum": [
+                        "Mature",
+                        "Immature",
+                        "v"
+                      ]
+                    },
+                    "coordinates": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "description": "Bounding box top-left x in pixels"
+                        },
+                        "y": {
+                          "type": "number",
+                          "description": "Bounding box top-left y in pixels"
+                        },
+                        "width": {
+                          "type": "number",
+                          "description": "Bounding box width in pixels"
+                        },
+                        "height": {
+                          "type": "number",
+                          "description": "Bounding box height in pixels"
+                        }
+                      },
+                      "required": [
+                        "x",
+                        "y",
+                        "width",
+                        "height"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "coordinates"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "image",
+              "annotations"
+            ]
+          }
+        }
+      },
+      "pascal_voc_xml": {
+        "directory": "Annotated Oyster Mushroom Images/Maturity Labelled Images and Annotation Files/Pascal VOC Format",
+        "file_count": 555,
+        "file_naming": "<timestamp_ms>.xml",
+        "structure_type": "XML ElementTree",
+        "schema": {
+          "root": "annotation",
+          "elements": {
+            "folder": {
+              "type": "string"
+            },
+            "filename": {
+              "type": "string",
+              "example": "1680894040410.jpg"
+            },
+            "path": {
+              "type": "string"
+            },
+            "source": {
+              "type": "object",
+              "children": [
+                "database"
+              ]
+            },
+            "size": {
+              "type": "object",
+              "children": {
+                "width": {
+                  "type": "integer",
+                  "default": 1920
+                },
+                "height": {
+                  "type": "integer",
+                  "default": 1080
+                },
+                "depth": {
+                  "type": "integer",
+                  "default": 3
+                }
+              }
+            },
+            "segmented": {
+              "type": "integer",
+              "default": 0
+            },
+            "object": {
+              "type": "array",
+              "item": {
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "Mature",
+                    "Immature",
+                    "v"
+                  ]
+                },
+                "pose": {
+                  "type": "string",
+                  "default": "Unspecified"
+                },
+                "truncated": {
+                  "type": "integer",
+                  "default": 0
+                },
+                "difficult": {
+                  "type": "integer",
+                  "default": 0
+                },
+                "bndbox": {
+                  "xmin": {
+                    "type": "integer",
+                    "description": "Left edge pixel"
+                  },
+                  "ymin": {
+                    "type": "integer",
+                    "description": "Top edge pixel"
+                  },
+                  "xmax": {
+                    "type": "integer",
+                    "description": "Right edge pixel"
+                  },
+                  "ymax": {
+                    "type": "integer",
+                    "description": "Bottom edge pixel"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "yolo_txt": {
+        "directory": "Annotated Oyster Mushroom Images/Maturity Labelled Images and Annotation Files/YOLO Format",
+        "file_count": 555,
+        "classes_file": "classes.txt (Line 0: Mature, Line 1: Immature)",
+        "file_naming": "<timestamp_ms>.txt",
+        "structure_type": "Space-delimited text",
+        "column_schema": [
+          {
+            "index": 0,
+            "name": "class_id",
+            "type": "integer",
+            "enum": [
+              0,
+              1,
+              2
+            ],
+            "meaning": {
+              "0": "Mature",
+              "1": "Immature",
+              "2": "Typo 'v'"
+            }
+          },
+          {
+            "index": 1,
+            "name": "x_center",
+            "type": "float",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "description": "Center X normalized by 1920"
+          },
+          {
+            "index": 2,
+            "name": "y_center",
+            "type": "float",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "description": "Center Y normalized by 1080"
+          },
+          {
+            "index": 3,
+            "name": "width",
+            "type": "float",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "description": "Width normalized by 1920"
+          },
+          {
+            "index": 4,
+            "name": "height",
+            "type": "float",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "description": "Height normalized by 1080"
+          }
+        ]
+      }
+    },
+    "sensor_telemetry": {
+      "cycle_1": {
+        "hardware_device": "ESP8266 microcontroller node",
+        "nominal_cadence_seconds": 15.0,
+        "timestamp_format": "ISO 8601 string (e.g. 2022-12-26T23:18:15+03:00)",
+        "files": {
+          "DHT Temp - ESP8266.xlsx": {
+            "sheet": "ESP8266",
+            "rows": 243521,
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "DHT Temp": {
+                "raw_dtype": "float64",
+                "clean_dtype": "float64",
+                "unit": "\u00b0C",
+                "physical_meaning": "Ambient air temperature (DHT21)",
+                "expected_range": [
+                  5.0,
+                  35.0
+                ],
+                "sample": 20.7
+              }
+            }
+          },
+          "DHT Hum - ESP8266.xlsx": {
+            "sheet": "ESP8266",
+            "rows": 243521,
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "DHT Hum": {
+                "raw_dtype": "float64",
+                "clean_dtype": "float64",
+                "unit": "%",
+                "physical_meaning": "Ambient relative humidity (DHT21)",
+                "expected_range": [
+                  30.0,
+                  100.0
+                ],
+                "sample": 61.2
+              }
+            }
+          },
+          "DS Temp - ESP8266.xlsx": {
+            "sheet": "ESP8266",
+            "rows": 205645,
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "DS Temp": {
+                "raw_dtype": "object",
+                "clean_dtype": "float64",
+                "unit": "\u00b0C",
+                "physical_meaning": "Substrate temperature (DS18B20)",
+                "expected_range": [
+                  5.0,
+                  35.0
+                ],
+                "sample": 17.44,
+                "artifact": "Encodes carriage returns '_x000D_\n'"
+              }
+            }
+          },
+          "Res Moist - ESP8266.xlsx": {
+            "sheet": "ESP8266",
+            "rows": 243399,
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "Moist ": {
+                "raw_dtype": "object",
+                "clean_dtype": "float64",
+                "unit": "analog resistance",
+                "physical_meaning": "Substrate resistive moisture",
+                "expected_range": [
+                  0.0,
+                  1023.0
+                ],
+                "sample": 707.92,
+                "artifact": "Trailing whitespace in column name and carriage returns '_x000D_\n'"
+              }
+            }
+          }
+        }
+      },
+      "cycle_2": {
+        "hardware_devices": [
+          "ESP1",
+          "ESP2",
+          "ESP3"
+        ],
+        "nominal_cadence_seconds": 60.0,
+        "timestamp_format": "ISO 8601 string (e.g. 2023-03-11T22:42:37+03:00)",
+        "files": {
+          "DHT Temp - ESP1-2.xlsx": {
+            "sheets": [
+              "ESP1",
+              "ESP2"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "DHT Temp": {
+                "raw_dtype": "float64",
+                "clean_dtype": "float64",
+                "unit": "\u00b0C",
+                "physical_meaning": "Air temperature (DHT21)",
+                "expected_range": [
+                  5.0,
+                  35.0
+                ],
+                "sample": 18.8
+              }
+            }
+          },
+          "DHT Hum - ESP1-2.xlsx": {
+            "sheets": [
+              "ESP1",
+              "ESP2"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "DHT Hum": {
+                "raw_dtype": "float64",
+                "clean_dtype": "float64",
+                "unit": "%",
+                "physical_meaning": "Air relative humidity (DHT21)",
+                "expected_range": [
+                  30.0,
+                  100.0
+                ],
+                "sample": 69.5
+              }
+            }
+          },
+          "DS Temp - ESP1-2-3.xlsx": {
+            "sheets": [
+              "ESP1",
+              "ESP2",
+              "ESP3"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "DS Temp": {
+                "raw_dtype": "float64",
+                "clean_dtype": "float64",
+                "unit": "\u00b0C",
+                "physical_meaning": "Substrate temperature (DS18B20)",
+                "expected_range": [
+                  5.0,
+                  35.0
+                ],
+                "sample": 23.0
+              }
+            }
+          },
+          "Res Moist - ESP2.xlsx": {
+            "sheets": [
+              "ESP2"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "Res Moist": {
+                "raw_dtype": "int64",
+                "clean_dtype": "float64",
+                "unit": "analog resistance",
+                "physical_meaning": "Substrate resistive moisture",
+                "expected_range": [
+                  0.0,
+                  2048.0
+                ],
+                "sample": 873
+              }
+            }
+          },
+          "Cap Moist - ESP1-3.xlsx": {
+            "sheets": [
+              "ESP1",
+              "ESP3"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "Cap Moist": {
+                "raw_dtype": "int64",
+                "clean_dtype": "float64",
+                "unit": "12-bit ADC raw",
+                "physical_meaning": "Substrate capacitive moisture",
+                "expected_range": [
+                  1000.0,
+                  4095.0
+                ],
+                "sample": 2256
+              }
+            }
+          },
+          "CSS ECO2 - ESP1.xlsx": {
+            "sheets": [
+              "ESP1"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "CSS ECO2": {
+                "raw_dtype": "int64",
+                "clean_dtype": "float64",
+                "unit": "ppm",
+                "physical_meaning": "Equivalent CO2 (CCS811)",
+                "expected_range": [
+                  400.0,
+                  5000.0
+                ],
+                "sample": 400
+              }
+            }
+          },
+          "CSS TVOC - ESP1.xlsx": {
+            "sheets": [
+              "ESP1"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "CSS TVOC": {
+                "raw_dtype": "int64",
+                "clean_dtype": "float64",
+                "unit": "ppb",
+                "physical_meaning": "Total Volatile Organic Compounds (CCS811)",
+                "expected_range": [
+                  0.0,
+                  2000.0
+                ],
+                "sample": 0
+              }
+            }
+          },
+          "SGP ECO2 - ESP3.xlsx": {
+            "sheets": [
+              "ESP3"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "SGP Eco2": {
+                "raw_dtype": "int64",
+                "clean_dtype": "float64",
+                "unit": "ppm",
+                "physical_meaning": "Equivalent CO2 (SGP30)",
+                "expected_range": [
+                  400.0,
+                  5000.0
+                ],
+                "sample": 400
+              }
+            }
+          },
+          "SGP TVOC - ESP3.xlsx": {
+            "sheets": [
+              "ESP3"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "SGP TVOC": {
+                "raw_dtype": "int64",
+                "clean_dtype": "float64",
+                "unit": "ppb",
+                "physical_meaning": "Total Volatile Organic Compounds (SGP30)",
+                "expected_range": [
+                  0.0,
+                  2000.0
+                ],
+                "sample": 0
+              }
+            }
+          },
+          "SHT Temp - ESP3.xlsx": {
+            "sheets": [
+              "ESP3"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "SHT Temp": {
+                "raw_dtype": "float64",
+                "clean_dtype": "float64",
+                "unit": "\u00b0C",
+                "physical_meaning": "Precision air temperature (SHT3x)",
+                "expected_range": [
+                  5.0,
+                  35.0
+                ],
+                "sample": 18.98065
+              }
+            }
+          },
+          "SHT Hum - ESP3.xlsx": {
+            "sheets": [
+              "ESP3"
+            ],
+            "columns": {
+              "created_at": {
+                "raw_dtype": "object",
+                "clean_dtype": "datetime64[ns, UTC+03:00]",
+                "unit": "timestamp"
+              },
+              "SHT Hum": {
+                "raw_dtype": "float64",
+                "clean_dtype": "float64",
+                "unit": "%",
+                "physical_meaning": "Precision air relative humidity (SHT3x)",
+                "expected_range": [
+                  30.0,
+                  100.0
+                ],
+                "sample": 63.38171
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

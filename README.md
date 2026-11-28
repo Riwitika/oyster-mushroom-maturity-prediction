@@ -5,7 +5,10 @@ Research codebase for multimodal machine learning models predicting oyster mushr
 ## Repository Overview
 - **Dataset**: 2024 Duman et al. *Annotated Oyster Mushroom Images with Environmental Context*.
 - **Comprehensive Dataset Audit**: Detailed structural, statistical, temporal, and association findings are documented in [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md).
-- **Machine-Readable Dataset Inventory**: Structured dataset metadata and schema definitions are provided in [`docs/dataset_inventory.json`](docs/dataset_inventory.json).
+- **Dataset Inspection & Verification**: Exhaustive schema and cross-format validation findings are detailed in [`docs/DATASET_INSPECTION.md`](docs/DATASET_INSPECTION.md).
+- **Formal Schema Specification**: Complete JSON schema definitions across all visual and environmental domains are in [`docs/dataset_schema.json`](docs/dataset_schema.json).
+- **Data Quality & Integrity Report**: Anomaly catalog, outlier distributions, and leakage hazards are in [`docs/data_quality_report.md`](docs/data_quality_report.md).
+- **Machine-Readable Dataset Inventory**: High-level dataset metadata and metrics are provided in [`docs/dataset_inventory.json`](docs/dataset_inventory.json).
 
 ## Dataset Audit Summary
 
