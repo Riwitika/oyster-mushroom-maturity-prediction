@@ -133,7 +133,7 @@ streamlit run app.py
 
 The application opens locally at `http://localhost:8501` featuring:
 - **Overview & Benchmark**: Interactive benchmark metrics and late-fusion architecture specifications.
-- **Image-Only Prediction**: Upload or select benchmark crop samples with calibrated probability gauges.
+- **Image-Only Prediction**: Upload or select benchmark crop samples with predicted class probability gauges.
 - **Environment-Only Prediction**: 11-sensor input form with empirical condition presets and spatial granularity context.
 - **Multimodal Prediction**: Synchronous visual + telemetry prediction with joint probability distributions.
 - **Model Comparison**: Head-to-head side-by-side comparison across all three models with Plotly charts and metrics tables.

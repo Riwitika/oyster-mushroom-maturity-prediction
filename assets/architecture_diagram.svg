@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 480" width="100%" height="100%" style="background: #ffffff; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#16a34a" />
+    </marker>
+    <marker id="arrow-slate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#475569" />
+    </marker>
+  </defs>
+
+  <!-- Title / Legend -->
+  <text x="30" y="36" font-size="18" font-weight="700" fill="#0f172a">Multimodal Late-Fusion Network Architecture</text>
+  <text x="30" y="58" font-size="13" fill="#64748b">Joint Deep Learning of Visual Morphological Embeddings and Microclimate Sensor Telemetry</text>
+
+  <!-- Branch Containers -->
+  <!-- Visual Stream Container -->
+  <rect x="30" y="80" width="520" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="30" y="80" width="180" height="26" rx="4" fill="#dbeafe" />
+  <text x="40" y="98" font-size="12" font-weight="700" fill="#1e40af">VISUAL BRANCH</text>
+
+  <!-- Visual Node 1: Input -->
+  <rect x="50" y="120" width="140" height="95" rx="6" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5" />
+  <text x="120" y="146" font-size="12" font-weight="700" fill="#1e3a8a" text-anchor="middle">RGB Crop Image</text>
+  <text x="120" y="166" font-size="11" fill="#3b82f6" text-anchor="middle">224 × 224 × 3</text>
+  <text x="120" y="186" font-size="10" fill="#64748b" text-anchor="middle">Input Tensor</text>
+
+  <!-- Arrow 1 to 2 -->
+  <line x1="190" y1="167" x2="220" y2="167" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- Visual Node 2: MobileNetV3 -->
+  <rect x="224" y="120" width="150" height="95" rx="6" fill="#1e40af" stroke="#1d4ed8" stroke-width="1.5" />
+  <text x="299" y="146" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">MobileNetV3-Small</text>
+  <text x="299" y="166" font-size="11" fill="#bfdbfe" text-anchor="middle">Visual Backbone</text>
+  <text x="299" y="186" font-size="10" fill="#93c5fd" text-anchor="middle">Pretrained ImageNet</text>
+
+  <!-- Arrow 2 to 3 -->
+  <line x1="374" y1="167" x2="404" y2="167" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+
+  <!-- Visual Node 3: Pooling & Projection -->
+  <rect x="408" y="120" width="125" height="95" rx="6" fill="#eff6ff" stroke="#60a5fa" stroke-width="1.5" />
+  <text x="470" y="144" font-size="11" font-weight="700" fill="#1e40af" text-anchor="middle">Global Pooling</text>
+  <text x="470" y="162" font-size="11" font-weight="600" fill="#2563eb" text-anchor="middle">Dense Projection</text>
+  <text x="470" y="180" font-size="11" font-weight="700" fill="#0369a1" text-anchor="middle">64 Dimensions</text>
+  <text x="470" y="197" font-size="9" fill="#64748b" text-anchor="middle">LayerNorm + Drop 0.3</text>
+
+
+  <!-- Environmental Stream Container -->
+  <rect x="30" y="270" width="520" height="165" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="30" y="270" width="210" height="26" rx="4" fill="#dcfce7" />
+  <text x="40" y="288" font-size="12" font-weight="700" fill="#166534">ENVIRONMENTAL BRANCH</text>
+
+  <!-- Env Node 1: Input -->
+  <rect x="50" y="310" width="155" height="95" rx="6" fill="#ffffff" stroke="#86efac" stroke-width="1.5" />
+  <text x="127" y="336" font-size="12" font-weight="700" fill="#166534" text-anchor="middle">Sensor Telemetry</text>
+  <text x="127" y="356" font-size="11" fill="#15803d" text-anchor="middle">11 Features</text>
+  <text x="127" y="376" font-size="10" fill="#64748b" text-anchor="middle">Z-Score Standardized</text>
+
+  <!-- Arrow Env 1 to 2 -->
+  <line x1="205" y1="357" x2="240" y2="357" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <!-- Env Node 2: Dense MLP -->
+  <rect x="244" y="310" width="145" height="95" rx="6" fill="#15803d" stroke="#166534" stroke-width="1.5" />
+  <text x="316" y="338" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">Environmental MLP</text>
+  <text x="316" y="358" font-size="11" fill="#bbf7d0" text-anchor="middle">Dense 32 → Dense 16</text>
+  <text x="316" y="378" font-size="10" fill="#86efac" text-anchor="middle">BatchNorm + Dropout 0.2</text>
+
+  <!-- Arrow Env 2 to 3 -->
+  <line x1="389" y1="357" x2="420" y2="357" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <!-- Env Node 3: Representation -->
+  <rect x="424" y="310" width="110" height="95" rx="6" fill="#f0fdf4" stroke="#4ade80" stroke-width="1.5" />
+  <text x="479" y="346" font-size="11" font-weight="700" fill="#166534" text-anchor="middle">Environmental</text>
+  <text x="479" y="366" font-size="11" font-weight="700" fill="#15803d" text-anchor="middle">Latent Vector</text>
+  <text x="479" y="386" font-size="11" font-weight="700" fill="#047857" text-anchor="middle">16 Dimensions</text>
+
+
+  <!-- Fusion Convergence Section -->
+  <!-- Diagonal Arrows from Branches to Fusion Head -->
+  <path d="M 533 167 L 570 167 L 585 240" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <path d="M 534 357 L 570 357 L 585 275" fill="none" stroke="#16a34a" stroke-width="2" marker-end="url(#arrow-green)" />
+
+  <!-- Fusion Container -->
+  <rect x="595" y="150" width="395" height="215" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" />
+  <rect x="595" y="150" width="180" height="26" rx="4" fill="#e2e8f0" />
+  <text x="605" y="168" font-size="12" font-weight="700" fill="#334155">LATE FUSION HEAD</text>
+
+  <!-- Fusion Node 1: Concatenation -->
+  <rect x="610" y="195" width="115" height="125" rx="6" fill="#334155" stroke="#1e293b" stroke-width="1.5" />
+  <text x="667" y="230" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Concatenation</text>
+  <text x="667" y="255" font-size="14" font-weight="700" fill="#38bdf8" text-anchor="middle">80-dim</text>
+  <text x="667" y="278" font-size="10" fill="#94a3b8" text-anchor="middle">64 Visual +</text>
+  <text x="667" y="294" font-size="10" fill="#94a3b8" text-anchor="middle">16 Environmental</text>
+
+  <!-- Arrow Fusion 1 to 2 -->
+  <line x1="725" y1="257" x2="752" y2="257" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+
+  <!-- Fusion Node 2: Dense Layer -->
+  <rect x="756" y="205" width="105" height="105" rx="6" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5" />
+  <text x="808" y="238" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">Dense Layer</text>
+  <text x="808" y="258" font-size="11" font-weight="600" fill="#475569" text-anchor="middle">32 Units, ReLU</text>
+  <text x="808" y="278" font-size="10" fill="#64748b" text-anchor="middle">Dropout (0.3)</text>
+
+  <!-- Arrow Fusion 2 to 3 -->
+  <line x1="861" y1="257" x2="886" y2="257" stroke="#475569" stroke-width="2" marker-end="url(#arrow-slate)" />
+
+  <!-- Fusion Node 3: Softmax Output -->
+  <rect x="890" y="195" width="88" height="125" rx="6" fill="#16a34a" stroke="#15803d" stroke-width="1.5" />
+  <text x="934" y="226" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Softmax</text>
+  <text x="934" y="246" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Output</text>
+  <rect x="900" y="260" width="68" height="20" rx="3" fill="#ffffff" />
+  <text x="934" y="274" font-size="10" font-weight="700" fill="#2563eb" text-anchor="middle">Immature</text>
+  <rect x="900" y="285" width="68" height="20" rx="3" fill="#ffffff" />
+  <text x="934" y="299" font-size="10" font-weight="700" fill="#16a34a" text-anchor="middle">Mature</text>
+
+</svg>

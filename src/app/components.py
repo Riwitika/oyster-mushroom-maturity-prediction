@@ -2,7 +2,8 @@
 Reusable Streamlit UI and Plotly Visual Components.
 
 Provides clean, academic dashboard components: headers, probability charts,
-comparative bar charts, benchmark metrics tables, and environmental input forms.
+comparative bar charts, benchmark metrics tables, environmental input forms,
+and architecture diagrams.
 All visual elements adhere to a restrained, professional research presentation.
 """
 
@@ -15,6 +16,7 @@ from src.app.utilities import FEATURE_SCHEMA, ENVIRONMENTAL_PRESETS
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
 LOGO_PATH = PROJECT_ROOT / "assets" / "logo.png"
+ARCH_DIAGRAM_PATH = PROJECT_ROOT / "assets" / "architecture_diagram.png"
 
 
 def render_header(
@@ -23,18 +25,18 @@ def render_header(
 ):
     """Render restrained academic header banner with optional logo."""
     if LOGO_PATH.exists():
-        col1, col2 = st.columns([1, 11], vertical_alignment="center")
+        col1, col2 = st.columns([1, 12], vertical_alignment="center")
         with col1:
             st.image(str(LOGO_PATH), width=56)
         with col2:
             st.markdown(
-                f"<h2 style='margin: 0; color: #0f172a; font-weight: 700;'>{title}</h2>"
+                f"<h2 style='margin: 0; color: #0f172a; font-weight: 700; font-size: 1.65rem;'>{title}</h2>"
                 f"<p style='margin: 4px 0 0 0; color: #475569; font-size: 1.05rem;'>{subtitle}</p>",
                 unsafe_allow_html=True,
             )
     else:
         st.markdown(
-            f"<h2 style='margin: 0; color: #0f172a; font-weight: 700;'>{title}</h2>"
+            f"<h2 style='margin: 0; color: #0f172a; font-weight: 700; font-size: 1.65rem;'>{title}</h2>"
             f"<p style='margin: 4px 0 0 0; color: #475569; font-size: 1.05rem;'>{subtitle}</p>",
             unsafe_allow_html=True,
         )
@@ -56,14 +58,14 @@ def render_probability_gauge(
     stage_bg = "#f0fdf4" if is_mature else "#eff6ff"
     stage_border = "#bbf7d0" if is_mature else "#bfdbfe"
 
-    # Compact metric cards
+    # Compact metric cards with high contrast and readable typography
     col1, col2, col3, col4 = st.columns(4)
     with col1:
         st.markdown(
             f"""
-            <div style="background-color: {stage_bg}; border: 1px solid {stage_border}; border-radius: 6px; padding: 10px 14px; text-align: center;">
-                <span style="font-size: 0.8rem; font-weight: 600; color: #475569; text-transform: uppercase;">Predicted Stage</span>
-                <div style="font-size: 1.35rem; font-weight: 700; color: {stage_color}; margin-top: 2px;">{predicted_class.upper()}</div>
+            <div style="background-color: {stage_bg}; border: 1.5px solid {stage_border}; border-radius: 6px; padding: 12px 14px; text-align: center;">
+                <span style="font-size: 0.88rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px;">Predicted Stage</span>
+                <div style="font-size: 1.4rem; font-weight: 700; color: {stage_color}; margin-top: 3px;">{predicted_class.upper()}</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -71,9 +73,9 @@ def render_probability_gauge(
     with col2:
         st.markdown(
             f"""
-            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; text-align: center;">
-                <span style="font-size: 0.8rem; font-weight: 600; color: #475569; text-transform: uppercase;">Model Confidence</span>
-                <div style="font-size: 1.35rem; font-weight: 700; color: #0f172a; margin-top: 2px;">{confidence * 100:.1f}%</div>
+            <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; text-align: center;">
+                <span style="font-size: 0.88rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px;">Model Confidence</span>
+                <div style="font-size: 1.4rem; font-weight: 700; color: #0f172a; margin-top: 3px;">{confidence * 100:.1f}%</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -81,9 +83,9 @@ def render_probability_gauge(
     with col3:
         st.markdown(
             f"""
-            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; text-align: center;">
-                <span style="font-size: 0.8rem; font-weight: 600; color: #475569; text-transform: uppercase;">Mature Probability</span>
-                <div style="font-size: 1.35rem; font-weight: 700; color: #16a34a; margin-top: 2px;">{mature_prob * 100:.1f}%</div>
+            <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; text-align: center;">
+                <span style="font-size: 0.88rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px;">Mature Probability</span>
+                <div style="font-size: 1.4rem; font-weight: 700; color: #16a34a; margin-top: 3px;">{mature_prob * 100:.1f}%</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -91,9 +93,9 @@ def render_probability_gauge(
     with col4:
         st.markdown(
             f"""
-            <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 6px; padding: 10px 14px; text-align: center;">
-                <span style="font-size: 0.8rem; font-weight: 600; color: #475569; text-transform: uppercase;">Immature Probability</span>
-                <div style="font-size: 1.35rem; font-weight: 700; color: #2563eb; margin-top: 2px;">{immature_prob * 100:.1f}%</div>
+            <div style="background-color: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 12px 14px; text-align: center;">
+                <span style="font-size: 0.88rem; font-weight: 600; color: #475569; text-transform: uppercase; letter-spacing: 0.5px;">Immature Probability</span>
+                <div style="font-size: 1.4rem; font-weight: 700; color: #2563eb; margin-top: 3px;">{immature_prob * 100:.1f}%</div>
             </div>
             """,
             unsafe_allow_html=True,
@@ -106,7 +108,7 @@ def render_probability_gauge(
 
     fig.add_trace(
         go.Bar(
-            y=["Target Class"],
+            y=["Predicted Distribution"],
             x=[immature_prob * 100],
             name="Immature",
             orientation="h",
@@ -115,13 +117,13 @@ def render_probability_gauge(
             text=[f"Immature: {immature_prob * 100:.1f}%"],
             textposition="inside",
             insidetextanchor="middle",
-            textfont=dict(color="#ffffff", size=12),
+            textfont=dict(color="#ffffff", size=13, family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto"),
         )
     )
 
     fig.add_trace(
         go.Bar(
-            y=["Target Class"],
+            y=["Predicted Distribution"],
             x=[mature_prob * 100],
             name="Mature",
             orientation="h",
@@ -130,29 +132,29 @@ def render_probability_gauge(
             text=[f"Mature: {mature_prob * 100:.1f}%"],
             textposition="inside",
             insidetextanchor="middle",
-            textfont=dict(color="#ffffff", size=12),
+            textfont=dict(color="#ffffff", size=13, family="-apple-system, BlinkMacSystemFont, Segoe UI, Roboto"),
         )
     )
 
     fig.add_vline(
         x=50,
-        line_width=1.5,
+        line_width=2,
         line_dash="dash",
-        line_color="#334155",
+        line_color="#1e293b",
         annotation_text="50% Decision Threshold",
         annotation_position="top",
-        annotation_font=dict(size=11, color="#334155"),
+        annotation_font=dict(size=12, color="#1e293b"),
     )
 
     fig.update_layout(
         barmode="stack",
-        height=110,
-        margin=dict(l=10, r=10, t=25, b=10),
+        height=120,
+        margin=dict(l=10, r=10, t=28, b=10),
         xaxis=dict(
             range=[0, 100],
             title="Class Probability (%)",
-            title_font=dict(size=12, color="#334155"),
-            tickfont=dict(size=11, color="#334155"),
+            title_font=dict(size=13, color="#1e293b"),
+            tickfont=dict(size=12, color="#1e293b"),
             showgrid=True,
             gridcolor="#e2e8f0",
         ),
@@ -160,10 +162,10 @@ def render_probability_gauge(
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=1.02,
+            y=1.04,
             xanchor="right",
             x=1,
-            font=dict(size=11, color="#334155"),
+            font=dict(size=12, color="#1e293b"),
         ),
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
@@ -190,7 +192,7 @@ def render_comparison_chart(results: Dict[str, Dict[str, Any]]):
             marker=dict(color="#3b82f6"),
             text=[f"{v:.1f}%" for v in immature_probs],
             textposition="auto",
-            textfont=dict(size=11),
+            textfont=dict(size=12, color="#1e293b"),
         )
     )
 
@@ -202,7 +204,7 @@ def render_comparison_chart(results: Dict[str, Dict[str, Any]]):
             marker=dict(color="#16a34a"),
             text=[f"{v:.1f}%" for v in mature_probs],
             textposition="auto",
-            textfont=dict(size=11),
+            textfont=dict(size=12, color="#1e293b"),
         )
     )
 
@@ -210,34 +212,34 @@ def render_comparison_chart(results: Dict[str, Dict[str, Any]]):
         y=50,
         line_width=1.5,
         line_dash="dot",
-        line_color="#64748b",
+        line_color="#475569",
         annotation_text="50% Decision Boundary",
-        annotation_font=dict(size=11, color="#64748b"),
+        annotation_font=dict(size=12, color="#475569"),
     )
 
     fig.update_layout(
         barmode="group",
-        height=300,
-        margin=dict(l=10, r=10, t=30, b=10),
+        height=320,
+        margin=dict(l=10, r=10, t=32, b=10),
         yaxis=dict(
             range=[0, 105],
             title="Predicted Probability (%)",
-            title_font=dict(size=12, color="#334155"),
-            tickfont=dict(size=11, color="#334155"),
+            title_font=dict(size=13, color="#1e293b"),
+            tickfont=dict(size=12, color="#1e293b"),
             showgrid=True,
             gridcolor="#e2e8f0",
         ),
         xaxis=dict(
             title="",
-            tickfont=dict(size=11, color="#334155"),
+            tickfont=dict(size=12, color="#1e293b"),
         ),
         legend=dict(
             orientation="h",
             yanchor="bottom",
-            y=1.02,
+            y=1.04,
             xanchor="right",
             x=1,
-            font=dict(size=11, color="#334155"),
+            font=dict(size=12, color="#1e293b"),
         ),
         plot_bgcolor="rgba(0,0,0,0)",
         paper_bgcolor="rgba(0,0,0,0)",
@@ -247,21 +249,85 @@ def render_comparison_chart(results: Dict[str, Dict[str, Any]]):
 
 
 def render_benchmark_table():
-    """Render verified test set benchmark comparison table."""
+    """
+    Render verified test set benchmark comparison table.
+    Uses a full-width, clean HTML table to optimize horizontal space utilization
+    and maintain strict column alignment.
+    """
     st.markdown(
         """
-| Predictive Modality | Model Architecture | Test Accuracy | Balanced Accuracy | Macro F1 | ROC-AUC | Brier Score |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Image-Only** | MobileNetV3-Small (Fine-Tuned) | **86.49%** | **86.36%** | **0.8610** | **0.9329** | **0.0990** |
-| **Multimodal** | MobileNetV3 + Environmental MLP | **86.33%** | **86.12%** | **0.8591** | **0.9301** | **0.1004** |
-| **Environment-Only** | HistGradientBoostingClassifier | **66.31%** | **64.70%** | **0.6481** | **0.6786** | **0.2260** |
-| *Majority Class Baseline* | *Constant Immature Prior* | *59.31%* | *50.00%* | *0.3723* | *0.5000* | *0.4069* |
-        """
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 0.95rem; margin: 10px 0; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden;">
+            <thead>
+                <tr style="border-bottom: 2px solid #cbd5e1; background-color: #f1f5f9; color: #0f172a;">
+                    <th style="padding: 11px 16px; font-weight: 700;">Predictive Modality</th>
+                    <th style="padding: 11px 16px; font-weight: 700;">Model Architecture</th>
+                    <th style="padding: 11px 16px; text-align: center; font-weight: 700;">Test Accuracy</th>
+                    <th style="padding: 11px 16px; text-align: center; font-weight: 700;">Balanced Accuracy</th>
+                    <th style="padding: 11px 16px; text-align: center; font-weight: 700;">Macro F1</th>
+                    <th style="padding: 11px 16px; text-align: center; font-weight: 700;">ROC-AUC</th>
+                    <th style="padding: 11px 16px; text-align: center; font-weight: 700;">Brier Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="border-bottom: 1px solid #e2e8f0; background-color: #ffffff; color: #0f172a;">
+                    <td style="padding: 11px 16px; font-weight: 600;">Image-Only</td>
+                    <td style="padding: 11px 16px; color: #334155;">MobileNetV3-Small (Fine-Tuned)</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 700; color: #16a34a;">86.49%</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">86.36%</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.8610</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.9329</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.0990</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e2e8f0; background-color: #f8fafc; color: #0f172a;">
+                    <td style="padding: 11px 16px; font-weight: 600;">Multimodal</td>
+                    <td style="padding: 11px 16px; color: #334155;">MobileNetV3 + Environmental MLP</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 700; color: #16a34a;">86.33%</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">86.12%</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.8591</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.9301</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.1004</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #e2e8f0; background-color: #ffffff; color: #0f172a;">
+                    <td style="padding: 11px 16px; font-weight: 600;">Environment-Only</td>
+                    <td style="padding: 11px 16px; color: #334155;">HistGradientBoostingClassifier</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600; color: #0369a1;">66.31%</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">64.70%</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.6481</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.6786</td>
+                    <td style="padding: 11px 16px; text-align: center; font-weight: 600;">0.2260</td>
+                </tr>
+                <tr style="background-color: #f8fafc; color: #64748b; font-style: italic;">
+                    <td style="padding: 11px 16px;">Majority Class Baseline</td>
+                    <td style="padding: 11px 16px;">Constant Immature Prior</td>
+                    <td style="padding: 11px 16px; text-align: center;">59.31%</td>
+                    <td style="padding: 11px 16px; text-align: center;">50.00%</td>
+                    <td style="padding: 11px 16px; text-align: center;">0.3723</td>
+                    <td style="padding: 11px 16px; text-align: center;">0.5000</td>
+                    <td style="padding: 11px 16px; text-align: center;">0.4069</td>
+                </tr>
+            </tbody>
+        </table>
+        """,
+        unsafe_allow_html=True,
     )
-    st.caption(
+    st.markdown(
+        "<p style='color: #64748b; font-size: 0.88rem; margin: 4px 0 0 0;'>"
         "Evaluated on the quarantined benchmark test partition (N = 1,214 crops) "
-        "strictly grouped by parent image to prevent spatial and temporal data leakage."
+        "strictly grouped by parent image to prevent spatial and temporal data leakage.</p>",
+        unsafe_allow_html=True,
     )
+
+
+def render_architecture_diagram():
+    """Render the high-resolution architecture flowchart diagram."""
+    if ARCH_DIAGRAM_PATH.exists():
+        st.image(
+            str(ARCH_DIAGRAM_PATH),
+            caption="Multimodal Late-Fusion Network Architecture: Visual Branch (MobileNetV3-Small) and Environmental Branch (MLP)",
+            use_container_width=True,
+        )
+    else:
+        st.info("Architecture diagram asset not found at assets/architecture_diagram.png.")
 
 
 def render_limitations_callout():
