@@ -1,0 +1,360 @@
+{
+  "dataset_metadata": {
+    "title": "Annotated Oyster Mushroom Images with Environmental Context (2024 Duman et al.)",
+    "audited_at": "2026-11-28T10:55:00+05:30",
+    "repository": "https://github.com/Riwitika/oyster-mushroom-maturity-prediction",
+    "local_root_path": "Annotated Oyster Mushroom Images",
+    "total_cultivation_cycles": 2
+  },
+  "file_counts": {
+    "raw_images": 555,
+    "maturity_annotations": {
+      "coco_json": 555,
+      "pascal_voc_xml": 555,
+      "yolo_txt": 555,
+      "yolo_classes_file": 1,
+      "mature_crops": 3158,
+      "immature_crops": 5124,
+      "total_crops": 8282
+    },
+    "mushroom_annotations": {
+      "coco_json": 555,
+      "pascal_voc_xml": 555,
+      "yolo_txt": 555,
+      "yolo_classes_file": 1,
+      "erroneous_xml_in_yolo": 1,
+      "mushroom_crops": 7963
+    },
+    "sensor_data": {
+      "cycle_1_excel_workbooks": 4,
+      "cycle_1_arduino_iot_zip_archives": 97,
+      "cycle_1_notes_file": 1,
+      "cycle_2_excel_workbooks": 11,
+      "rar_archives_unextracted": 4
+    }
+  },
+  "raw_images": {
+    "total_count": 555,
+    "format": "JPEG (.jpg)",
+    "resolution": {
+      "width": 1920,
+      "height": 1080,
+      "color_depth": 3,
+      "uniform_across_all": true
+    },
+    "size_bytes": {
+      "min": 199052,
+      "max": 852839,
+      "avg": 506985.7
+    },
+    "naming_convention": "<unix_timestamp_milliseconds>.jpg",
+    "timestamps": {
+      "utc_min": "2023-01-10T05:10:31.124Z",
+      "utc_max": "2023-04-28T05:11:12.624Z",
+      "trt_min": "2023-01-10T08:10:31.124+03:00",
+      "trt_max": "2023-04-28T08:11:12.624+03:00",
+      "timespan_days": 108.0,
+      "median_interval_seconds": 10800.6,
+      "interval_hours": 3.0
+    },
+    "cycles_breakdown": {
+      "cycle_1": {
+        "image_count": 280,
+        "start_timestamp_trt": "2023-01-10T08:10:31.124+03:00",
+        "end_timestamp_trt": "2023-03-02T07:30:24.181+03:00"
+      },
+      "inter_cycle_gap_days": 33.49,
+      "cycle_2": {
+        "image_count": 275,
+        "start_timestamp_trt": "2023-04-04T19:19:51.645+03:00",
+        "end_timestamp_trt": "2023-04-28T08:11:12.624+03:00"
+      }
+    }
+  },
+  "maturity_annotations": {
+    "classes": {
+      "0": "Mature",
+      "1": "Immature",
+      "anomalous": "v (in 1675118555137)"
+    },
+    "counts": {
+      "Immature": 5124,
+      "Mature": 3158,
+      "v_anomaly": 1,
+      "total_objects": 8282
+    },
+    "class_balance_percentage": {
+      "Immature": 61.87,
+      "Mature": 38.13
+    },
+    "crop_parent_mapping": {
+      "distinct_parent_raw_images": 555,
+      "parents_with_both_mature_and_immature": 404,
+      "parents_with_only_mature": 76,
+      "parents_with_only_immature": 75,
+      "avg_crops_per_image": 14.92,
+      "data_leakage_risk": "CRITICAL: 72.8% of parent frames have both mature and immature crops. Random crop-level splitting will leak visual context between train and test sets."
+    }
+  },
+  "sensor_data_schemas": {
+    "cycle_1": {
+      "source_node": "ESP8266",
+      "files": {
+        "DHT Temp - ESP8266.xlsx": {
+          "variable": "DHT Temp",
+          "unit": "\u00b0C",
+          "rows": 243521,
+          "min": -50.0,
+          "max": 149.9,
+          "mean": 13.94
+        },
+        "DHT Hum - ESP8266.xlsx": {
+          "variable": "DHT Hum",
+          "unit": "%",
+          "rows": 243521,
+          "min": 0.0,
+          "max": 100.0,
+          "mean": 89.34
+        },
+        "DS Temp - ESP8266.xlsx": {
+          "variable": "DS Temp",
+          "unit": "\u00b0C",
+          "rows": 205645,
+          "note": "Values contain carriage return string artifacts (_x000D_)"
+        },
+        "Res Moist - ESP8266.xlsx": {
+          "variable": "Moist ",
+          "unit": "raw resistance",
+          "rows": 243399,
+          "note": "Values contain carriage return string artifacts (_x000D_)"
+        }
+      },
+      "arduino_iot_cloud_zip_archives": {
+        "count": 97,
+        "nodes": [
+          "ESP32-01",
+          "ESP32-02"
+        ],
+        "variables_logged": [
+          "Hum_DHT21",
+          "Temp_DS1820",
+          "Moist_cap",
+          "Moist_res"
+        ]
+      },
+      "sensor_downtime_drops": {
+        "logged_in_notes": 8,
+        "documentation_file": "Notes & drops.txt"
+      }
+    },
+    "cycle_2": {
+      "source_nodes": [
+        "ESP1",
+        "ESP2",
+        "ESP3"
+      ],
+      "files": {
+        "DHT Temp - ESP1-2.xlsx": {
+          "sheets": [
+            "ESP1",
+            "ESP2"
+          ],
+          "variable": "DHT Temp",
+          "unit": "\u00b0C",
+          "rows_per_sheet": [
+            65509,
+            66171
+          ]
+        },
+        "DHT Hum - ESP1-2.xlsx": {
+          "sheets": [
+            "ESP1",
+            "ESP2"
+          ],
+          "variable": "DHT Hum",
+          "unit": "%",
+          "rows_per_sheet": [
+            65509,
+            66171
+          ]
+        },
+        "DS Temp - ESP1-2-3.xlsx": {
+          "sheets": [
+            "ESP1",
+            "ESP2",
+            "ESP3"
+          ],
+          "variable": "DS Temp",
+          "unit": "\u00b0C",
+          "rows_per_sheet": [
+            65509,
+            66171,
+            66116
+          ]
+        },
+        "Res Moist - ESP2.xlsx": {
+          "sheets": [
+            "ESP2"
+          ],
+          "variable": "Res Moist",
+          "unit": "raw resistance",
+          "rows": 66171
+        },
+        "Cap Moist - ESP1-3.xlsx": {
+          "sheets": [
+            "ESP1",
+            "ESP3"
+          ],
+          "variable": "Cap Moist",
+          "unit": "raw capacitive",
+          "rows_per_sheet": [
+            65509,
+            66116
+          ]
+        },
+        "CSS ECO2 - ESP1.xlsx": {
+          "sheets": [
+            "ESP1"
+          ],
+          "variable": "CSS ECO2",
+          "unit": "ppm",
+          "rows": 65509
+        },
+        "CSS TVOC - ESP1.xlsx": {
+          "sheets": [
+            "ESP1"
+          ],
+          "variable": "CSS TVOC",
+          "unit": "ppb",
+          "rows": 65509
+        },
+        "SGP ECO2 - ESP3.xlsx": {
+          "sheets": [
+            "ESP3"
+          ],
+          "variable": "SGP Eco2",
+          "unit": "ppm",
+          "rows": 66116
+        },
+        "SGP TVOC - ESP3.xlsx": {
+          "sheets": [
+            "ESP3"
+          ],
+          "variable": "SGP TVOC",
+          "unit": "ppb",
+          "rows": 66116
+        },
+        "SHT Temp - ESP3.xlsx": {
+          "sheets": [
+            "ESP3"
+          ],
+          "variable": "SHT Temp",
+          "unit": "\u00b0C",
+          "rows": 66116
+        },
+        "SHT Hum - ESP3.xlsx": {
+          "sheets": [
+            "ESP3"
+          ],
+          "variable": "SHT Hum",
+          "unit": "%",
+          "rows": 66116
+        }
+      }
+    }
+  },
+  "association_compatibility": {
+    "timestamp_alignment": {
+      "cycle_1": {
+        "total_images": 280,
+        "paired_within_60s": 247,
+        "paired_within_60s_pct": 88.2,
+        "paired_within_300s": 248,
+        "paired_within_300s_pct": 88.6,
+        "paired_within_3600s": 252,
+        "paired_within_3600s_pct": 90.0,
+        "downtime_gaps_gt_1hr": 28,
+        "downtime_pct": 10.0,
+        "median_delta_seconds": 5.2
+      },
+      "cycle_2": {
+        "total_images": 275,
+        "paired_within_60s": 268,
+        "paired_within_60s_pct": 97.5,
+        "paired_within_300s": 271,
+        "paired_within_300s_pct": 98.5,
+        "paired_within_900s": 273,
+        "paired_within_900s_pct": 99.3,
+        "downtime_gaps_gt_1hr": 2,
+        "downtime_pct": 0.7,
+        "median_delta_seconds": 15.9
+      }
+    },
+    "multimodal_pairing_status": "HIGHLY FEASIBLE (Reliable pairing possible for 97.5% of Cycle II and 88.2% of Cycle I using nearest-neighbor timestamp matching with 5-minute tolerance)"
+  },
+  "data_quality_issues": [
+    {
+      "id": "ISSUE-01",
+      "type": "Annotation Label Typo",
+      "severity": "Medium",
+      "description": "Bounding box in image 1675118555137 is labeled 'v' in COCO and VOC, and class ID '2' in YOLO.",
+      "remediation": "Relabel to 'Immature' or filter out during dataset loading."
+    },
+    {
+      "id": "ISSUE-02",
+      "type": "Spurious File in YOLO Format",
+      "severity": "Low",
+      "description": "classes.txt in YOLO folder lists class names on two lines, and 1674807008591.xml was accidentally placed in Mushroom YOLO directory.",
+      "remediation": "Exclude non-.txt files or classes.txt from bounding box parsers."
+    },
+    {
+      "id": "ISSUE-03",
+      "type": "Corrupted Cell String Artifacts",
+      "severity": "Medium",
+      "description": "Cycle I Excel files 'DS Temp - ESP8266.xlsx' and 'Res Moist - ESP8266.xlsx' contain string-encoded carriage returns ('_x000D_\n').",
+      "remediation": "Apply string stripping and regex cleaning: str.replace('_x000D_', '').strip() before casting to float."
+    },
+    {
+      "id": "ISSUE-04",
+      "type": "Extreme Outliers in Sensor Readings",
+      "severity": "Medium",
+      "description": "Cycle I DHT Temp contains values of -50.0\u00b0C and 149.9\u00b0C; Cycle II CCS ECO2 has 65535 ppm (sensor saturation/default error value).",
+      "remediation": "Apply physics-based clamping (Temp: 5\u00b0C-40\u00b0C, Hum: 20%-100%, CO2: 400-5000 ppm)."
+    },
+    {
+      "id": "ISSUE-05",
+      "type": "Cycle I Sensor Dropouts",
+      "severity": "Medium",
+      "description": "Cycle I experienced 8 recorded power/network drops causing ~10% of images to lack contemporaneous sensor readings within 1 hour.",
+      "remediation": "Impute missing sensor values via forward fill or drop the 28 un-paired images from multimodal training."
+    },
+    {
+      "id": "ISSUE-06",
+      "type": "Sensor Modality Discrepancy",
+      "severity": "High",
+      "description": "Cycle I lacks Air Quality telemetry (CO2 and TVOC), which are only present in Cycle II.",
+      "remediation": "For cross-cycle multimodal learning, restrict environmental features to common subset (Temp, Hum, Moist) or evaluate full multimodal stack exclusively on Cycle II."
+    },
+    {
+      "id": "ISSUE-07",
+      "type": "Mushroom Crops Discrepancy",
+      "severity": "Low",
+      "description": "Mushroom Labelled Images contains 7,963 crops referencing 19 parent stems not present in Raw Images, unlike Maturity crops which perfectly map to all 555 raw images.",
+      "remediation": "Use Maturity Labelled Images as primary ground truth for crops and bounding boxes."
+    }
+  ],
+  "experimental_assessments": {
+    "image_only": {
+      "status": "GO",
+      "reasoning": "High-quality 8,282 cropped images and 555 annotated Full HD images across two distinct cultivation cycles. Well suited for CNN/ViT classification or object detection. Requires GroupKFold or cross-cycle splitting to avoid frame-level leakage."
+    },
+    "environmental_only": {
+      "status": "NO-GO (with qualifications)",
+      "reasoning": "Ambient room sensor telemetry is spatially coarse and cannot distinguish individual mushroom maturity when mature and immature mushrooms simultaneously co-occur in the same bag (72.8% of frames). Individual mushroom maturity classification from sensor data alone is scientifically ill-posed. Environment-only models are only viable for macro harvest timing / regression tasks."
+    },
+    "multimodal": {
+      "status": "GO (with conditions)",
+      "reasoning": "Images and sensor readings are reliably associable with median deltas under 16 seconds. Conditioning visual features with environmental context (temperature, humidity, moisture, CO2) provides strong inductive bias for maturity progression. Requires handling Cycle I dropouts and cross-cycle sensor feature alignment."
+    }
+  }
+}

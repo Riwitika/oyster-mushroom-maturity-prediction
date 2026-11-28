@@ -1,0 +1,26 @@
+# Dataset folders and archives (read-only raw data, do not push to Git)
+Annotated Oyster Mushroom Images/
+*.rar
+*.zip
+*.tar.gz
+*.7z
+
+# Python / virtual environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.env
+
+# OS / Editor artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/
