@@ -1,0 +1,68 @@
+{
+  "model": {
+    "name": "multimodal_mobilenetv3_small",
+    "image": {
+      "img_height": 224,
+      "img_width": 224,
+      "channels": 3,
+      "visual_projection_dim": 64,
+      "dropout_rate": 0.2,
+      "unfreeze_layers": 30
+    },
+    "environment": {
+      "num_features": 11,
+      "dense1_units": 32,
+      "dense2_units": 16,
+      "dropout_rate": 0.2
+    },
+    "fusion": {
+      "dense_units": 32,
+      "dropout_rate": 0.2,
+      "num_classes": 2,
+      "classes": ["Immature", "Mature"]
+    }
+  },
+  "features": {
+    "common_environmental": [
+      "air_temperature",
+      "air_humidity",
+      "substrate_temperature",
+      "substrate_moisture_resistive",
+      "vapor_pressure_deficit_kpa",
+      "temp_roll_mean_15m",
+      "temp_roll_std_15m",
+      "hum_roll_mean_15m",
+      "hum_roll_std_15m",
+      "temp_roll_mean_60m",
+      "hum_roll_mean_60m"
+    ]
+  },
+  "training": {
+    "seed": 42,
+    "batch_size": 32,
+    "use_class_weights": true,
+    "phase1": {
+      "name": "fusion_adaptation",
+      "epochs": 8,
+      "learning_rate": 0.001,
+      "early_stopping_patience": 3
+    },
+    "phase2": {
+      "name": "joint_fine_tuning",
+      "epochs": 10,
+      "learning_rate": 0.0001,
+      "early_stopping_patience": 3
+    }
+  },
+  "paths": {
+    "dataset_csv": "data/processed/multimodal_dataset.csv",
+    "train_ids_csv": "data/splits/train_ids.csv",
+    "val_ids_csv": "data/splits/validation_ids.csv",
+    "test_ids_csv": "data/splits/test_ids.csv",
+    "pretrained_image_model": "models/image_model/best_image_model.keras",
+    "model_save_path": "models/multimodal_model/best_multimodal_model.keras",
+    "preprocessor_save_path": "models/multimodal_model/env_preprocessor.joblib",
+    "history_save_path": "reports/multimodal_training_history.json",
+    "figures_dir": "reports/figures/multimodal"
+  }
+}
