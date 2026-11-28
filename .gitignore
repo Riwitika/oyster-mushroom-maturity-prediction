@@ -24,3 +24,9 @@ ehthumbs.db
 Thumbs.db
 .vscode/
 .idea/
+.pytest_cache/
+
+# Generated large dataset files (reproducible locally via python -m src.data.pipeline)
+data/processed/*.csv
+!data/processed/.gitkeep
+

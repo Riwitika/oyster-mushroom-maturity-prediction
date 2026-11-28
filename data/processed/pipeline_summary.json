@@ -1,0 +1,40 @@
+{
+  "total_crops": 8282,
+  "resolved_training_crops": 8281,
+  "unresolved_excluded_crops": 1,
+  "total_raw_images": 555,
+  "parent_images_matched": 519,
+  "parent_images_unmatched": 36,
+  "crops_environmental_matched": 7636,
+  "crops_environmental_unmatched": 646,
+  "cycle_1_crops": {
+    "total": 3767,
+    "matched": 3186,
+    "coverage_pct": 84.58
+  },
+  "cycle_2_crops": {
+    "total": 4515,
+    "matched": 4450,
+    "coverage_pct": 98.56
+  },
+  "class_distributions": {
+    "image_dataset_usable": {
+      "Immature": 5123,
+      "Mature": 3158
+    },
+    "environment_dataset_matched_usable": {
+      "Immature": 4577,
+      "Mature": 3058
+    },
+    "multimodal_dataset_matched_usable": {
+      "Immature": 4577,
+      "Mature": 3058
+    }
+  },
+  "exported_files": {
+    "image_dataset": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/processed/image_dataset.csv",
+    "environment_dataset": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/processed/environment_dataset.csv",
+    "multimodal_dataset": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/processed/multimodal_dataset.csv",
+    "adjudication_ledger": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/processed/adjudication_ledger.csv"
+  }
+}
