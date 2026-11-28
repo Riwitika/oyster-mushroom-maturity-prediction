@@ -1,0 +1,67 @@
+# Configuration for Environment-Only Oyster Mushroom Maturity Classifier
+# Target: Immature (0), Mature (1)
+# Primary Features: 11 common cross-cycle environmental telemetry features
+
+features:
+  common_environmental:
+    - "air_temperature"
+    - "air_humidity"
+    - "substrate_temperature"
+    - "substrate_moisture_resistive"
+    - "vapor_pressure_deficit_kpa"
+    - "temp_roll_mean_15m"
+    - "temp_roll_std_15m"
+    - "hum_roll_mean_15m"
+    - "hum_roll_std_15m"
+    - "temp_roll_mean_60m"
+    - "hum_roll_mean_60m"
+
+  excluded_features:
+    - "co2_ppm"                       # Cycle II only (100% missing in Cycle I)
+    - "tvoc_ppb"                      # Cycle II only (100% missing in Cycle I)
+    - "substrate_moisture_capacitive" # Cycle II only (100% missing in Cycle I)
+    - "image_timestamp"               # Metadata/Temporal
+    - "matched_sensor_timestamp"      # Metadata/Temporal
+    - "sensor_time_difference_seconds"# Metadata
+    - "parent_image_id"               # Group identifier
+    - "crop_id"                       # Instance identifier
+    - "cultivation_cycle"             # Partition identifier
+
+preprocessing:
+  imputation_strategy: "median"
+  scaling: "standard"
+
+training:
+  seed: 42
+  target_column: "maturity_label"
+  classes:
+    - "Immature"
+    - "Mature"
+  label_mapping:
+    Immature: 0
+    Mature: 1
+  class_weight: "balanced"
+
+models:
+  hist_gradient_boosting:
+    max_depth: 5
+    min_samples_leaf: 20
+    learning_rate: 0.1
+    max_iter: 100
+  random_forest:
+    n_estimators: 100
+    max_depth: 6
+    min_samples_leaf: 5
+  logistic_regression:
+    max_iter: 1000
+    C: 1.0
+
+paths:
+  dataset_csv: "data/processed/environment_dataset.csv"
+  train_ids_csv: "data/splits/train_ids.csv"
+  val_ids_csv: "data/splits/validation_ids.csv"
+  test_ids_csv: "data/splits/test_ids.csv"
+  model_save_path: "models/environment_model/best_environment_model.joblib"
+  preprocessor_save_path: "models/environment_model/preprocessor.joblib"
+  history_save_path: "reports/environment_training_history.json"
+  figures_dir: "reports/figures"

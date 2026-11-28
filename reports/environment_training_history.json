@@ -1,0 +1,174 @@
+{
+  "model_architecture": "HistGradientBoostingClassifier",
+  "selected_features": [
+    "air_temperature",
+    "air_humidity",
+    "substrate_temperature",
+    "substrate_moisture_resistive",
+    "vapor_pressure_deficit_kpa",
+    "temp_roll_mean_15m",
+    "temp_roll_std_15m",
+    "hum_roll_mean_15m",
+    "hum_roll_std_15m",
+    "temp_roll_mean_60m",
+    "hum_roll_mean_60m"
+  ],
+  "validation_benchmark": {
+    "Majority Baseline": {
+      "accuracy": 0.6185682326621924,
+      "balanced_accuracy": 0.5,
+      "macro_f1": 0.38217000691085,
+      "weighted_f1": 0.47279645150268473,
+      "roc_auc": 0.5,
+      "pr_auc": 0.3814317673378076,
+      "brier_score": 0.3814317673378076
+    },
+    "Logistic Regression": {
+      "accuracy": 0.5961968680089486,
+      "balanced_accuracy": 0.6089551526464552,
+      "macro_f1": 0.5928545746995932,
+      "weighted_f1": 0.6016023053364246,
+      "roc_auc": 0.6250258520572934,
+      "pr_auc": 0.46160880853993574,
+      "brier_score": 0.23721398986381215
+    },
+    "Random Forest": {
+      "accuracy": 0.6487695749440716,
+      "balanced_accuracy": 0.6407704178222757,
+      "macro_f1": 0.6362274517934895,
+      "weighted_f1": 0.65224510304604,
+      "roc_auc": 0.6933627825828723,
+      "pr_auc": 0.5475100072511813,
+      "brier_score": 0.21613649634884455
+    },
+    "Extra Trees": {
+      "accuracy": 0.6543624161073825,
+      "balanced_accuracy": 0.6604683597333658,
+      "macro_f1": 0.6483393100603783,
+      "weighted_f1": 0.6592529722993945,
+      "roc_auc": 0.6803068307764102,
+      "pr_auc": 0.5138371902388346,
+      "brier_score": 0.22638148741062183
+    },
+    "HistGradientBoosting": {
+      "accuracy": 0.6912751677852349,
+      "balanced_accuracy": 0.6661346003934816,
+      "macro_f1": 0.6681496624256933,
+      "weighted_f1": 0.688923421477485,
+      "roc_auc": 0.7252178201545291,
+      "pr_auc": 0.6245274651411232,
+      "brier_score": 0.2035789436040762
+    }
+  },
+  "sample_weighting_ablation": {
+    "Unweighted (Standard)": {
+      "accuracy": 0.6912751677852349,
+      "balanced_accuracy": 0.6661346003934816,
+      "macro_f1": 0.6681496624256933,
+      "roc_auc": 0.7252178201545291
+    },
+    "Frame-Balanced Weights": {
+      "accuracy": 0.6733780760626398,
+      "balanced_accuracy": 0.6499817046979154,
+      "macro_f1": 0.6510799828913602,
+      "roc_auc": 0.6905097760548964
+    }
+  },
+  "feature_importances": {
+    "substrate_temperature": 0.08886797155478256,
+    "hum_roll_mean_15m": 0.08244260843280857,
+    "temp_roll_std_15m": 0.03620666797473664,
+    "substrate_moisture_resistive": 0.02153728264385678,
+    "hum_roll_mean_60m": 0.014711544070466154,
+    "hum_roll_std_15m": 0.01336034320926115,
+    "temp_roll_mean_60m": 0.004434356986419119,
+    "air_temperature": 0.004354016746830225,
+    "temp_roll_mean_15m": 0.004172654621817562,
+    "vapor_pressure_deficit_kpa": 0.0036516362363647192,
+    "air_humidity": -0.0008121523229730143
+  },
+  "test_metrics": {
+    "test_sample_count": 1214,
+    "test_mature_count": 494,
+    "test_immature_count": 720,
+    "accuracy": 0.6630971993410214,
+    "balanced_accuracy": 0.6470310391363023,
+    "macro_precision": 0.6496715845508794,
+    "macro_recall": 0.6470310391363023,
+    "macro_f1": 0.648052339283879,
+    "weighted_f1": 0.6615987073034574,
+    "mature_metrics": {
+      "precision": 0.5906183368869936,
+      "recall": 0.5607287449392713,
+      "f1_score": 0.5752855659397715
+    },
+    "immature_metrics": {
+      "precision": 0.7087248322147651,
+      "recall": 0.7333333333333333,
+      "f1_score": 0.7208191126279864
+    },
+    "roc_auc": 0.6785607849752586,
+    "pr_auc": 0.5653144885192725,
+    "brier_score": 0.22599988682841562,
+    "confusion_matrix": [
+      [
+        528,
+        192
+      ],
+      [
+        217,
+        277
+      ]
+    ],
+    "classification_report": "              precision    recall  f1-score   support\n\n    Immature     0.7087    0.7333    0.7208       720\n      Mature     0.5906    0.5607    0.5753       494\n\n    accuracy                         0.6631      1214\n   macro avg     0.6497    0.6470    0.6481      1214\nweighted avg     0.6607    0.6631    0.6616      1214\n"
+  },
+  "baselines_comparison": {
+    "majority_baseline": {
+      "accuracy": 0.5930807248764415,
+      "macro_f1": 0.37228541882109617,
+      "roc_auc": 0.5
+    },
+    "logistic_regression": {
+      "accuracy": 0.5971993410214168,
+      "macro_f1": 0.5970547090242299,
+      "roc_auc": 0.635929768331084
+    },
+    "hist_gradient_boosting": {
+      "accuracy": 0.6630971993410214,
+      "macro_f1": 0.648052339283879,
+      "roc_auc": 0.6785607849752586
+    }
+  },
+  "cycle_breakdown": {
+    "Cycle_I": {
+      "sample_count": 531,
+      "accuracy": 0.6779661016949152,
+      "balanced_accuracy": 0.5443118334179787,
+      "macro_f1": 0.5081655535514065,
+      "roc_auc": 0.599439753682072
+    },
+    "Cycle_II": {
+      "sample_count": 683,
+      "accuracy": 0.6515373352855052,
+      "balanced_accuracy": 0.6624568668046928,
+      "macro_f1": 0.6487354354665837,
+      "roc_auc": 0.690260524499655
+    }
+  },
+  "frame_type_breakdown": {
+    "mixed_frames": {
+      "sample_count": 1136,
+      "accuracy": 0.6452464788732394,
+      "balanced_accuracy": 0.6318562878070402,
+      "macro_f1": 0.632570476935733,
+      "roc_auc": 0.6600100765627442
+    },
+    "pure_frames": {
+      "sample_count": 78,
+      "accuracy": 0.9230769230769231,
+      "balanced_accuracy": 0.8721804511278195,
+      "macro_f1": 0.8956289027653881,
+      "roc_auc": 0.9181286549707602
+    }
+  }
+}
