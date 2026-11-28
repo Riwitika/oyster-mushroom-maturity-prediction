@@ -58,11 +58,63 @@ Outputs generated in `data/splits/` (Parent-image grouped; zero leakage; fixed s
 | **Sensor Cadence** | Sampling Frequency | Cycle I: 15.0s nominal (ESP8266)<br>Cycle II: 60.0s nominal (ESP1, ESP2, ESP3) |
 | **Causal Sensor Pairing** | Within 300 Seconds ($\le 5$m) | Cycle II: 98.56% (4,450 / 4,515 crops)<br>Cycle I: 84.58% (3,186 / 3,767 crops) |
 
-## Experimental Feasibility
+## Image-Only Maturity Classifier (MobileNetV3-Small)
 
-- **Experiment 1 (Image-Only)**: **GO** — 8,282 high-resolution crops; requires GroupKFold on parent image ID to avoid cross-frame leakage.
-- **Experiment 2 (Environmental-Only)**: **NO-GO** — Ambient chamber readings cannot resolve individual mushroom maturity within bags containing co-occurring mature and immature clusters (co-occurs in 72.8% of frames).
-- **Experiment 3 (Multimodal Image + Environment)**: **GO** — Proven temporal alignment allows fusing visual embeddings with environmental time-series context.
+The first of our three core models is a deep learning computer-vision classifier predicting individual oyster mushroom maturity (`Mature` vs `Immature`) exclusively from RGB crop images.
 
-See [`docs/DATASET_AUDIT.md`](docs/DATASET_AUDIT.md) and [`docs/DATA_INTEGRATION_REPORT.md`](docs/DATA_INTEGRATION_REPORT.md) for complete details.
+- **Architecture**: `MobileNetV3-Small` backbone (ImageNet pre-trained) with custom projection and 2-class softmax head (976K total parameters, 9.0 MB checkpoint).
+- **Leakage-Safe Feature Isolation**: Evaluates strictly on crop image pixels; uses zero sensor readings, temporal metadata, or parent image IDs.
+- **Two-Phase Transfer Learning**: Phase 1 head pre-training ($\eta = 10^{-3}$) followed by Phase 2 backbone top-layer fine-tuning ($\eta = 10^{-4}$) with early stopping on validation loss.
+- **Technical Report**: Full empirical documentation and error analysis in [`reports/IMAGE_MODEL_REPORT.md`](reports/IMAGE_MODEL_REPORT.md).
+
+### Benchmark Test Results (Quarantined Test Set, $N = 1,214$ crops)
+
+| Metric | Test Set Score | Description |
+| :--- | :---: | :--- |
+| **Accuracy** | **86.49%** | 1,050 / 1,214 correct classifications |
+| **Balanced Accuracy** | **86.36%** | Arithmetic mean of per-class recalls |
+| **Macro F1-Score** | **0.8610** | Unweighted mean of class F1-scores |
+| **Weighted F1-Score** | **0.8653** | Support-weighted mean F1-score |
+| **ROC-AUC** | **0.9329** | Receiver Operating Characteristic Area |
+| **PR-AUC** | **0.8852** | Precision-Recall Area (baseline: 40.69%) |
+| **Brier Score** | **0.0990** | Mean squared probability calibration error |
+| **Immature (F1 / Rec / Prec)** | **0.8843 / 0.8708 / 0.8983** | Support: 720 crops |
+| **Mature (F1 / Rec / Prec)** | **0.8376 / 0.8563 / 0.8198** | Support: 494 crops |
+
+Confusion Matrix: `[[627, 93], [71, 423]]` (627 TN, 93 FP, 71 FN, 423 TP).
+
+### Model Training & Standalone Inference
+
+```bash
+# Train the image classifier (Phase 1 pretraining + Phase 2 fine-tuning + single-shot test evaluation)
+python3 -m src.training.train_image
+
+# Run the complete test suite (27 automated tests verifying data pipeline, splits, and image model)
+PYTHONPATH="$(pwd)/.local_packages:$PYTHONPATH" pytest tests/ -v
+```
+
+```python
+# Standalone inference on an individual mushroom crop image
+from src.inference.image_predictor import predict_image
+
+result = predict_image("Annotated Oyster Mushroom Images/Maturity Labelled Images and Annotation Files/Mature/1673327431124_6.jpg")
+print(result)
+# Output:
+# {
+#   'predicted_class': 'Mature',
+#   'mature_probability': 0.9421,
+#   'immature_probability': 0.0579,
+#   'confidence': 0.9421,
+#   'image_path': '...'
+# }
+```
+
+## Experimental Feasibility Summary
+
+- **Experiment 1 (Image-Only)**: **COMPLETED** — 86.49% test accuracy on quarantined benchmark partition.
+- **Experiment 2 (Environmental-Only)**: **NO-GO Baseline** — Ambient chamber readings cannot resolve individual mushroom maturity within substrate bags containing co-occurring mature and immature clusters (co-occurs in 72.8% of frames).
+- **Experiment 3 (Multimodal Image + Environment)**: **READY** — Visual embeddings will be fused with aligned environmental time-series context to measure environmental lift over the image-only baseline.
+
+See [`reports/IMAGE_MODEL_REPORT.md`](reports/IMAGE_MODEL_REPORT.md) and [`reports/EDA_REPORT.md`](reports/EDA_REPORT.md) for complete details.
+
 

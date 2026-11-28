@@ -30,3 +30,9 @@ Thumbs.db
 data/processed/*.csv
 !data/processed/.gitkeep
 
+# Local model caches and packages
+.keras/
+.cache/
+.local_packages/
+
+

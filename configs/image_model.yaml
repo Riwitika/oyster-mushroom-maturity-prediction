@@ -1,0 +1,39 @@
+# Configuration for Image-Only Oyster Mushroom Maturity Classifier
+# Model: MobileNetV3-Small (Pretrained ImageNet)
+# Classes: Immature (0), Mature (1)
+
+model:
+  name: "mobilenet_v3_small"
+  img_height: 224
+  img_width: 224
+  channels: 3
+  num_classes: 2
+  classes:
+    - "Immature"
+    - "Mature"
+  dropout_rate: 0.2
+  unfreeze_layers: 30
+
+training:
+  seed: 42
+  batch_size: 32
+  phase1:
+    name: "head_pretraining"
+    epochs: 8
+    learning_rate: 0.001
+    early_stopping_patience: 3
+  phase2:
+    name: "fine_tuning"
+    epochs: 10
+    learning_rate: 0.0001
+    early_stopping_patience: 3
+  use_class_weights: true
+
+paths:
+  dataset_csv: "data/processed/image_dataset.csv"
+  train_ids_csv: "data/splits/train_ids.csv"
+  val_ids_csv: "data/splits/validation_ids.csv"
+  test_ids_csv: "data/splits/test_ids.csv"
+  model_save_path: "models/image_model/best_image_model.keras"
+  history_save_path: "reports/image_training_history.json"
+  figures_dir: "reports/figures"
