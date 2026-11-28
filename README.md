@@ -86,13 +86,8 @@ flowchart TD
 ## 3. Repository Structure
 
 ```
-├── app.py                                # Streamlit Web Dashboard entrypoint
-├── pages/                                # Multi-page interactive prediction modules
-│   ├── 1_Image_Prediction.py             # 📷 Standalone visual crop maturity inference
-│   ├── 2_Environment_Prediction.py       # 🌡️ 11-feature microclimate sensor telemetry inference
-│   ├── 3_Multimodal_Prediction.py        # 🔬 Synchronized visual + environmental fusion
-│   └── 4_Model_Comparison.py             # ⚖️ Head-to-head 3-model comparative evaluation
-├── assets/                               # Web application icons and benchmark sample crops
+├── app.py                                # Streamlit Research Web Dashboard (6 unified tabs)
+├── assets/                               # Application assets and benchmark sample crops
 ├── configs/
 │   ├── image_model.yaml / .json          # Image-only hyperparameters & paths
 │   ├── environment_model.yaml / .json    # Environment-only hyperparameters & features
@@ -137,11 +132,12 @@ streamlit run app.py
 ```
 
 The application opens locally at `http://localhost:8501` featuring:
-- **System Overview**: Interactive benchmark metrics and late-fusion architecture diagrams.
-- **📷 Image-Only**: Upload or select benchmark crop samples with morphological diagnosis.
-- **🌡️ Environment-Only**: 11-sensor input form with empirical condition presets and theoretical ceiling callouts.
-- **🔬 Multimodal Fusion**: Synchronous visual + telemetry prediction with dual-modality probability gauges.
-- **⚖️ Model Comparison**: Head-to-head side-by-side comparison across all 3 models with Plotly charts and divergence explanations.
+- **Overview & Benchmark**: Interactive benchmark metrics and late-fusion architecture specifications.
+- **Image-Only Prediction**: Upload or select benchmark crop samples with calibrated probability gauges.
+- **Environment-Only Prediction**: 11-sensor input form with empirical condition presets and spatial granularity context.
+- **Multimodal Prediction**: Synchronous visual + telemetry prediction with joint probability distributions.
+- **Model Comparison**: Head-to-head side-by-side comparison across all three models with Plotly charts and metrics tables.
+- **Architecture & Details**: Pipeline specifications, dataset partitioning summary, and research limitations.
 
 ### 2. Run Automated Test Suite
 
