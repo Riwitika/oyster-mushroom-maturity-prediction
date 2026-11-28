@@ -1,0 +1,56 @@
+{
+  "random_seed": 42,
+  "grouping_variable": "parent_image_id",
+  "primary_population": {
+    "total_crops": 7635,
+    "total_parent_images": 519,
+    "overall_mature_count": 3058,
+    "overall_immature_count": 4577,
+    "overall_mature_percentage": 40.05
+  },
+  "splits": {
+    "train": {
+      "crops": 5527,
+      "crops_pct": 72.39,
+      "parent_images": 364,
+      "mature": 2223,
+      "immature": 3304,
+      "mature_pct": 40.22,
+      "cycle_1_crops": 2294,
+      "cycle_2_crops": 3233
+    },
+    "validation": {
+      "crops": 894,
+      "crops_pct": 11.71,
+      "parent_images": 78,
+      "mature": 341,
+      "immature": 553,
+      "mature_pct": 38.14,
+      "cycle_1_crops": 360,
+      "cycle_2_crops": 534
+    },
+    "test": {
+      "crops": 1214,
+      "crops_pct": 15.9,
+      "parent_images": 77,
+      "mature": 494,
+      "immature": 720,
+      "mature_pct": 40.69,
+      "cycle_1_crops": 531,
+      "cycle_2_crops": 683
+    }
+  },
+  "secondary_loco_splits": {
+    "cycle1_train_crops": 3185,
+    "cycle1_train_parents": 248,
+    "cycle2_test_crops": 4450,
+    "cycle2_test_parents": 271
+  },
+  "exported_files": {
+    "train_ids": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/splits/train_ids.csv",
+    "validation_ids": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/splits/validation_ids.csv",
+    "test_ids": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/splits/test_ids.csv",
+    "loco_cycle1_train_ids": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/splits/loco_cycle1_train_ids.csv",
+    "loco_cycle2_test_ids": "/Users/apple/Downloads/oyster-mushroom-maturity-prediction/data/splits/loco_cycle2_test_ids.csv"
+  }
+}

@@ -8,28 +8,44 @@ Research codebase for multimodal machine learning models predicting oyster mushr
 - **Dataset Inspection & Verification**: Exhaustive schema and cross-format validation findings are detailed in [`docs/DATASET_INSPECTION.md`](docs/DATASET_INSPECTION.md).
 - **Formal Schema Specification**: Complete JSON schema definitions across all visual and environmental domains are in [`docs/dataset_schema.json`](docs/dataset_schema.json).
 - **Data Quality & Integrity Report**: Anomaly catalog, outlier distributions, and leakage hazards are in [`docs/data_quality_report.md`](docs/data_quality_report.md).
-- **Annotation Discrepancy & Adjudication Ledger**: Detailed forensic adjudication of cross-format discrepancies is in [`docs/ANNOTATION_ADJUDICATION.md`](docs/ANNOTATION_ADJUDICATION.md).
+- **Exploratory Data Analysis Report**: Comprehensive analysis with 10 publication figures is in [`reports/EDA_REPORT.md`](reports/EDA_REPORT.md).
+- **Leakage-Safe Data Splitting Protocol**: Stratified group splitting and Leave-One-Cycle-Out specifications are in [`docs/DATA_SPLITTING_PROTOCOL.md`](docs/DATA_SPLITTING_PROTOCOL.md).
 - **Data Preprocessing & Integration Architecture**: Cleaning rules, strictly causal matching, and feature engineering are documented in [`docs/DATA_PREPROCESSING.md`](docs/DATA_PREPROCESSING.md).
 - **Data Integration & Verification Report**: Complete dataset counts, per-cycle coverage, and test results are in [`docs/DATA_INTEGRATION_REPORT.md`](docs/DATA_INTEGRATION_REPORT.md).
+- **Annotation Discrepancy & Adjudication Ledger**: Detailed forensic adjudication of cross-format discrepancies is in [`docs/ANNOTATION_ADJUDICATION.md`](docs/ANNOTATION_ADJUDICATION.md).
 - **Machine-Readable Dataset Inventory**: High-level dataset metadata and metrics are provided in [`docs/dataset_inventory.json`](docs/dataset_inventory.json).
 
-## Pipeline Execution & Testing
+## Pipeline Execution, EDA & Splitting Workflows
 
-The modular data integration pipeline is located in `src/data/`:
+The modular codebase in `src/data/` automates preprocessing, EDA, and splitting:
 
 ```bash
-# Run the complete data integration pipeline
+# 1. Run the complete data integration pipeline
 python3 -m src.data.pipeline
 
-# Run automated pipeline and data integrity validation tests
-python3 -m pytest tests/test_data_pipeline.py -v
+# 2. Generate all 10 publication-quality EDA figures in reports/figures/
+python3 -m src.data.eda
+
+# 3. Create reproducible leakage-safe train/validation/test splits in data/splits/
+python3 -m src.data.splitting
+
+# 4. Run automated test suite verifying pipeline and zero-leakage guarantees
+python3 -m pytest tests/ -v
 ```
 
-Outputs are generated in `data/processed/`:
+### Dataset & Split Artifacts
+
+Outputs generated in `data/processed/`:
 - `image_dataset.csv`: 8,282 crops (8,281 usable: 3,158 Mature, 5,123 Immature).
 - `environment_dataset.csv`: 8,282 crops (7,636 matched; strictly zero visual inputs).
 - `multimodal_dataset.csv`: 8,282 crops (7,636 matched; visual path + environmental features).
-- `pipeline_summary.json`: Machine-readable summary of integration and matching metrics.
+- `pipeline_summary.json`: Summary of causal matching and cleaning statistics.
+
+Outputs generated in `data/splits/` (Parent-image grouped; zero leakage; fixed seed `42`):
+- `train_ids.csv`: **5,527 crops** (72.4%, 364 parent frames | Mature: 40.2%, Immature: 59.8%).
+- `validation_ids.csv`: **894 crops** (11.7%, 78 parent frames | Mature: 38.1%, Immature: 61.9%).
+- `test_ids.csv`: **1,214 crops** (15.9%, 77 parent frames | Mature: 40.7%, Immature: 59.3%).
+- `loco_cycle1_train_ids.csv` & `loco_cycle2_test_ids.csv`: Secondary Leave-One-Cycle-Out protocol.
 
 ## Dataset Audit Summary
 
